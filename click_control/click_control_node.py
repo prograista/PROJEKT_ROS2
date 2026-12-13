@@ -30,6 +30,7 @@ class ClickControl(Node):
         self.frame = np.zeros((480, 640, 3), np.uint8)
         self.velocity = 0.0
         self.stop_at = None
+        self.click = None
 
         cv2.namedWindow(WINDOW, cv2.WINDOW_AUTOSIZE)
         cv2.setMouseCallback(WINDOW, self.on_mouse)
@@ -59,6 +60,7 @@ class ClickControl(Node):
             self.velocity = -self.speed
         else:
             return
+        self.click = (x, y)
         self.stop_at = self.get_clock().now().nanoseconds + int(self.duration * 1e9)
         self.get_logger().info(f'Klik ({x}, {y}) -> {"PRZOD" if self.velocity > 0 else "TYL"}')
 
@@ -75,13 +77,12 @@ class ClickControl(Node):
     def render(self):
         img = self.frame.copy()
         h, w = img.shape[:2]
-        cv2.line(img, (0, h // 2), (w, h // 2), (0, 255, 255), 2)
+        cv2.line(img, (0, h // 2), (w, h // 2), (0, 255, 255), 1)
         cv2.putText(img, 'PRZOD', (10, 30), cv2.FONT_HERSHEY_SIMPLEX, 0.8, (0, 255, 0), 2)
         cv2.putText(img, 'TYL', (10, h - 15), cv2.FONT_HERSHEY_SIMPLEX, 0.8, (0, 0, 255), 2)
-        if self.velocity:
-            state = 'JADE DO PRZODU' if self.velocity > 0 else 'JADE DO TYLU'
-            cv2.putText(img, state, (w - 260, 30), cv2.FONT_HERSHEY_SIMPLEX, 0.7,
-                        (255, 255, 255), 2)
+        if self.click:
+            x, y = self.click
+            cv2.rectangle(img, (x - 15, y - 15), (x + 15, y + 15), (0, 255, 0), 2)
         cv2.imshow(WINDOW, img)
 
     def stop(self):

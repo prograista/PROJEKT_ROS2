@@ -9,10 +9,10 @@ from launch_ros.actions import Node
 
 
 def generate_launch_description():
-    tb3_gazebo = get_package_share_directory('turtlebot3_gazebo')
+    pkg = get_package_share_directory('click_control')
     tb3_fake = get_package_share_directory('turtlebot3_fake_node')
 
-    with open(os.path.join(tb3_gazebo, 'urdf', 'turtlebot3_burger.urdf')) as f:
+    with open(os.path.join(pkg, 'urdf', 'turtlebot3_burger.urdf')) as f:
         robot_description = f.read()
 
     return LaunchDescription([
@@ -42,7 +42,7 @@ def generate_launch_description():
         Node(
             package='rviz2',
             executable='rviz2',
-            arguments=['-d', os.path.join(tb3_gazebo, 'rviz', 'tb3_gazebo.rviz')],
+            arguments=['-d', os.path.join(pkg, 'rviz', 'click_control.rviz')],
             condition=IfCondition(LaunchConfiguration('rviz')),
         ),
         Node(

@@ -19,6 +19,7 @@ setup(
     entry_points={
         'console_scripts': [
             'click_control_node = click_control.click_control_node:main',
+            'camera_sim_node = click_control.camera_sim_node:main',
         ],
     },
 )

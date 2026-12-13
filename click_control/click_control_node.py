@@ -3,7 +3,6 @@ import numpy as np
 import rclpy
 from geometry_msgs.msg import Twist
 from rclpy.node import Node
-from rclpy.qos import qos_profile_sensor_data
 from rclpy.signals import SignalHandlerOptions
 from sensor_msgs.msg import Image
 
@@ -25,7 +24,7 @@ class ClickControl(Node):
         cmd_vel_topic = self.get_parameter('cmd_vel_topic').value
 
         self.cmd_pub = self.create_publisher(Twist, cmd_vel_topic, 10)
-        self.create_subscription(Image, image_topic, self.on_image, qos_profile_sensor_data)
+        self.create_subscription(Image, image_topic, self.on_image, 1)
         self.create_timer(0.1, self.publish_cmd)
 
         self.frame = np.zeros((480, 640, 3), np.uint8)
